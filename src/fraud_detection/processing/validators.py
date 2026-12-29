@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from fraud_detection.domain.models import Transaction
 
-
 REQUIRED_TRANSACTION_FIELDS = {
     "transaction_id",
     "event_timestamp",

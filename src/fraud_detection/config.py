@@ -57,7 +57,7 @@ class AppConfig:
     rule_config: FraudRuleConfig
 
     @classmethod
-    def from_env(cls) -> "AppConfig":
+    def from_env(cls) -> AppConfig:
         risky_states = os.getenv("FRAUD_RISKY_STATES", "AC,RR,RO")
         unusual_hours = os.getenv("FRAUD_UNUSUAL_HOURS", "0,1,2,3,4,5")
         rule_config = FraudRuleConfig(

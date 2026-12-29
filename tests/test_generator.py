@@ -1,3 +1,5 @@
+import re
+
 from fraud_detection.generators.transaction_generator import TransactionGenerator
 
 
@@ -9,5 +11,5 @@ def test_generator_is_deterministic_with_seed() -> None:
 
 def test_generator_masks_card_tokens() -> None:
     transaction = TransactionGenerator(seed=42).generate(1)[0]
-    assert transaction.masked_card.startswith("card_****_")
-    assert len(transaction.masked_card) < 20
+    # Prefixo mascarado e um hash curto: nenhum número de cartão aparece.
+    assert re.fullmatch(r"card_\*{4}_[0-9a-f]{10}", transaction.masked_card)

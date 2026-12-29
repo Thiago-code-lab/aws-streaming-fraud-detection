@@ -50,7 +50,7 @@ class Transaction:
         return data
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "Transaction":
+    def from_dict(cls, data: dict[str, Any]) -> Transaction:
         timestamp = data["event_timestamp"]
         parsed_timestamp = datetime.fromisoformat(str(timestamp).replace("Z", "+00:00")).astimezone(UTC)
         return cls(

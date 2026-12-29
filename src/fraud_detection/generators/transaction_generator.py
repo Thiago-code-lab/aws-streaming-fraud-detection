@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import random
 import uuid
+from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
-from typing import Iterator
 
 from fraud_detection.domain.models import CustomerProfile, Transaction
 

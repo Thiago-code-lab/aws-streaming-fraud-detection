@@ -15,4 +15,4 @@ jobs:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --exclude-mail README.md README.en.md docs/**/*.md
+          args: --no-progress --exclude udemy.com --exclude chat.whatsapp.com README.md README.en.md docs/**/*.md

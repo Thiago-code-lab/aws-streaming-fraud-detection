@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffc61a">
+<title>Detecção de fraudes na AWS, por Thiago Cardoso</title>
+<meta name="description" content="Um pipeline que soma pontos de risco com regras explicáveis e deixa tudo pronto para consulta com SQL no Athena.">
+<link rel="canonical" href="https://thiago-code-lab.github.io/aws-streaming-fraud-detection/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thiago-code-lab.github.io/aws-streaming-fraud-detection/">
+<meta property="og:title" content="Detecção de fraudes na AWS">
+<meta property="og:description" content="Um pipeline que soma pontos de risco com regras explicáveis e deixa tudo pronto para consulta com SQL no Athena.">
+<meta property="og:image" content="https://thiago-code-lab.github.io/thiago-720.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/projeto.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<main id="conteudo">
+<div class="hero"><div class="wrap">
+<nav aria-label="Navegação principal"><a href="/">Thiago Cardoso</a><a href="#rodar">Rodar</a><a href="#projetos">Outros projetos</a><a href="https://github.com/Thiago-code-lab/aws-streaming-fraud-detection">GitHub</a></nav>
+<h1>Detecção de fraudes na AWS</h1>
+<p class="lead">Um pipeline que soma pontos de risco com regras explicáveis e deixa tudo pronto para consulta com SQL no Athena.</p>
+<div class="actions"><a class="btn" href="https://github.com/Thiago-code-lab/aws-streaming-fraud-detection">Ver o código</a><a class="btn btn-line" href="#rodar">Rodar o projeto</a></div>
+<picture><source media="(max-width: 640px)" srcset="docs/images/abertura-pagina-celular.svg" width="640" height="598"><img src="docs/images/abertura-pagina.svg" width="1200" height="568" alt="Mil transações empilhadas pela pontuação de risco. 223 têm 35 pontos ou mais."></picture>
+<p class="caption">1.000 transações sintéticas, um ponto para cada. As 223 em preto têm 35 pontos ou mais e são suspeitas.</p>
+</div></div>
+<section class="how"><div class="wrap">
+<h2>Por que uma transação é suspeita</h2>
+<p>Cada regra olha um sinal e soma pontos. Neste exemplo a soma dá 125, o limite é 100 e o risco é alto.</p>
+<picture><source media="(max-width: 640px)" srcset="docs/images/decisao-pagina-celular.svg" width="640" height="730"><img src="docs/images/decisao-pagina.svg" width="1200" height="484" alt="Seis regras acionadas somam 125 pontos, com limite de 100." loading=lazy></picture>
+</div></section>
+<section class="how"><div class="wrap">
+<h2>Do evento à consulta</h2>
+<p>O caminho em lote usa S3, Parquet, Glue Data Catalog e Athena. Kinesis e Lambda são opcionais.</p>
+<picture><source media="(max-width: 640px)" srcset="docs/images/arquitetura-pagina-celular.svg" width="640" height="806"><img src="docs/images/arquitetura-pagina.svg" width="1200" height="358" alt="Gerador, S3 Raw, regras, S3 Processed, Glue e Athena, com Kinesis e Lambda opcionais." loading=lazy></picture>
+</div></section>
+<section id="rodar"><div class="wrap">
+<h2>Rodar no seu computador</h2>
+<p>Roda inteiro no seu computador, sem conta na AWS. Você precisa do Python 3.11 ou superior.</p>
+<ol class="steps">
+<li>
+<h3>Baixe e instale</h3>
+<pre tabindex="0"><code>git clone https://github.com/Thiago-code-lab/aws-streaming-fraud-detection.git
+cd aws-streaming-fraud-detection
+python -m pip install -r requirements.txt</code></pre>
+</li>
+<li>
+<h3>Rode a demonstração</h3><p>Gera as mesmas 1.000 transações da imagem.</p>
+<pre tabindex="0"><code>python -m fraud_detection demo --transactions 1000 --seed 42</code></pre>
+</li>
+</ol>
+</div></section>
+<section class="facts"><div class="wrap">
+<h2>As sete regras</h2>
+<p>De 0 a 34 pontos o risco é baixo, de 35 a 69 é médio e a partir de 70 é alto.</p>
+<table><tbody>
+<tr><th scope="row">Valor acima de 4.500</th><td>35 pontos</td></tr>
+<tr><th scope="row">3 ou mais transações em 120 segundos</th><td>30 pontos</td></tr>
+<tr><th scope="row">Valor acima de 4 vezes o perfil do cliente</th><td>25 pontos</td></tr>
+<tr><th scope="row">UF na lista de risco</th><td>20 pontos</td></tr>
+<tr><th scope="row">Valor alto, UF de risco e fora da usual</th><td>20 pontos</td></tr>
+<tr><th scope="row">Aparelho diferente do usual</th><td>15 pontos</td></tr>
+<tr><th scope="row">Entre 0h e 5h59</th><td>10 pontos</td></tr>
+</tbody></table>
+<ul class="stack" aria-label="Tecnologias"><li>Python</li><li>S3</li><li>Parquet</li><li>Glue Data Catalog</li><li>Athena</li><li>Kinesis</li><li>Lambda</li><li>Terraform</li></ul>
+<p class="note">Projeto educacional, com dados sintéticos. Não usa Machine Learning e não é um sistema antifraude de produção.</p>
+</div></section>
+<section class="others" id="projetos"><div class="wrap">
+<h2>Outros projetos</h2>
+<ul>
+<li><h3><a href="https://thiago-code-lab.github.io/data-engineering-netflix/">Pipeline ETL Netflix</a></h3><p>Lê, limpa e grava 8.807 títulos no PostgreSQL</p></li>
+<li><h3><a href="https://thiago-code-lab.github.io/Dashboards-Tour4Friends/projeto/">T4F Performance</a></h3><p>Painel de BI para uma agência que leva viajantes a Santiago de Compostela</p></li>
+<li><h3><a href="https://thiago-code-lab.github.io/tour4friends-datalake/">Tour4Friends Data Lake</a></h3><p>Reservas de turismo em camadas Bronze, Silver e Gold</p></li>
+<li><h3><a href="https://thiago-code-lab.github.io/projeto-phoenix/">Projeto Phoenix</a></h3><p>Metas, hábitos, finanças e estudos em um aplicativo de desktop</p></li>
+</ul>
+</div></section>
+</main>
+<footer><div class="wrap">
+<strong>Thiago Cardoso</strong>
+<div class="actions"><a class="btn" href="/">Ver o portfólio</a><a class="btn btn-line" href="https://www.linkedin.com/in/analyticsthiagocardoso/">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>

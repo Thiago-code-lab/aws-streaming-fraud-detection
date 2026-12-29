@@ -9,7 +9,7 @@ Projeto educacional de Engenharia de Dados. Ele gera transações sintéticas, s
 
 Não usa Machine Learning e não é um sistema antifraude de produção.
 
-[English](README.en.md) | [Rodar agora](#demo-local) | [Na AWS](#aws) | [Documentação](#documentacao)
+[English](README.en.md) | [Rodar agora](#demo-local) | [Na AWS](#aws) | [Documentação](#documentacao) | [Página do projeto](https://thiago-code-lab.github.io/aws-streaming-fraud-detection/)
 
 <a id="demo-local"></a>
 
